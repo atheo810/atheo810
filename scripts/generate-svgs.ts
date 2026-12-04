@@ -252,7 +252,8 @@ function generateHeaderSvg(): string {
 `;
 }
 
-function generateAdventurerCardSvg(): string {
+function generateAdventurerCardSvg(rootDir: string): string {
+  const rudeusDataUri = loadCharacterDataUri(rootDir, "rudeus.jpg");
   return `<svg width="900" height="260" viewBox="0 0 900 260" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="cardBg" x1="0" y1="0" x2="900" y2="260" gradientUnits="userSpaceOnUse">
@@ -264,20 +265,14 @@ function generateAdventurerCardSvg(): string {
       <stop offset="50%" stop-color="${THEME.mana}" />
       <stop offset="100%" stop-color="${THEME.gold}" />
     </linearGradient>
-    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="3" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
+    <clipPath id="rudeusAvatarClip">
+      <circle cx="120" cy="135" r="52" />
+    </clipPath>
   </defs>
 
   <style>
     .spin-emblem { animation: spinE 28s linear infinite; transform-origin: 120px 135px; }
-    .eye-pulse { animation: eyePulse 3s ease-in-out infinite; }
     @keyframes spinE { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    @keyframes eyePulse { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
     .font-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
     .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
   </style>
@@ -300,25 +295,16 @@ function generateAdventurerCardSvg(): string {
     ${escapeXml(PROFILE.loreAlias)}
   </text>
 
-  <!-- Left Emblem: Aqua Heartia Staff + Eye of Foresight -->
+  <!-- Left Emblem: Rudeus Portrait -->
   <g>
     <circle cx="120" cy="135" r="74" fill="#130E26" stroke="${THEME.border}" stroke-width="1.5" />
     <g class="spin-emblem">
       <circle cx="120" cy="135" r="66" fill="none" stroke="${THEME.mana}" stroke-width="1" stroke-dasharray="5 5" opacity="0.6" />
-      <circle cx="120" cy="135" r="56" fill="none" stroke="${THEME.sakura}" stroke-width="1" opacity="0.5" />
+      <circle cx="120" cy="135" r="58" fill="none" stroke="${THEME.sakura}" stroke-width="1" opacity="0.5" />
     </g>
 
-    <!-- Stylized Staff (Aqua Heartia) -->
-    <line x1="120" y1="86" x2="120" y2="190" stroke="${THEME.gold}" stroke-width="3" stroke-linecap="round" />
-    <path d="M105,94 C105,80 135,80 135,94 C135,104 126,110 120,112 C114,110 105,104 105,94 Z"
-      fill="none" stroke="${THEME.gold}" stroke-width="2.2" />
-    <!-- Aqua Gem -->
-    <polygon points="120,85 127,94 120,104 113,94" fill="${THEME.manaBright}" filter="url(#softGlow)" class="eye-pulse" />
-
-    <!-- Eye of Foresight arc -->
-    <path d="M90,148 Q120,128 150,148 Q120,168 90,148 Z" fill="#0B0914" fill-opacity="0.85" stroke="${THEME.sakura}" stroke-width="1.6" />
-    <circle cx="120" cy="148" r="8" fill="${THEME.mana}" class="eye-pulse" />
-    <circle cx="120" cy="148" r="3.5" fill="${THEME.textMain}" />
+    <image href="${rudeusDataUri}" x="68" y="83" width="104" height="104" preserveAspectRatio="xMidYMin slice" clip-path="url(#rudeusAvatarClip)" />
+    <circle cx="120" cy="135" r="52" fill="none" stroke="${THEME.gold}" stroke-opacity="0.7" stroke-width="1.5" />
   </g>
 
   <!-- Right Details Grid -->
@@ -582,7 +568,7 @@ function main(): void {
 
   const outputs: Array<[string, string]> = [
     ["header.svg", generateHeaderSvg()],
-    ["adventurer-card.svg", generateAdventurerCardSvg()],
+    ["adventurer-card.svg", generateAdventurerCardSvg(rootDir)],
     ["rudeus-family.svg", generateRudeusFamilySvg(rootDir)],
     ["footer.svg", generateFooterSvg()],
   ];
