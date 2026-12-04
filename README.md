@@ -17,9 +17,9 @@
 
 ---
 
-### 自己紹介 // About Me
+### About Me · 自己紹介
 
-Hey! I'm **Patriot** (aka **Atheo**) — a web & full-stack developer who loves crafting clean interfaces and solid backends. When I'm not shipping code or debugging at 2 AM, you'll probably find me catching up on seasonal anime or tweaking my VS Code setup. (´• ω •`)ﾉ
+Hi, I'm **Patriot** (**Atheo**). I build web projects with TypeScript, React, and Bun/Node.js. Outside of coding, I watch anime and mess around with my editor config.
 
 <div align="center">
   <img src="./assets/adventurer-card.svg" width="100%" alt="Adventurer Guild Card" />
@@ -27,7 +27,7 @@ Hey! I'm **Patriot** (aka **Atheo**) — a web & full-stack developer who loves 
 
 ---
 
-### 装備 // Tech Arsenal
+### Tech Stack · 装備
 
 | Category | Stack |
 | :--- | :--- |

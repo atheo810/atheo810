@@ -159,7 +159,7 @@
       <!-- Top Tag -->
       <rect x="0" y="0" width="278" height="26" rx="13" fill="#1F1738" stroke="#FF7EB6" stroke-opacity="0.45" stroke-width="1" />
       <text x="15" y="17" class="font-mono" font-size="11" font-weight="600" fill="#FDA4AF" letter-spacing="0.8">
-        無詠唱 // CHANTLESS FULL-STACK MAGE
+        無詠唱 · Chantless Mage
       </text>
 
       <!-- Greeting + Name -->
@@ -172,7 +172,7 @@
 
       <!-- Subtitle -->
       <text x="0" y="146" class="font-sans" font-size="15.5" fill="#94A3B8">
-        Full-Stack Web Developer • Crafting clean interfaces &amp; solid backends ✨
+        Full-Stack Developer · Indonesia
       </text>
     </g>
   </g>

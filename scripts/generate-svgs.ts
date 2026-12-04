@@ -10,13 +10,13 @@ const PROFILE = {
   alias: "Atheo",
   japaneseGreeting: "やっほー!",
   role: "Full-Stack Web Developer",
-  subtitle: "Full-Stack Web Developer • Crafting clean interfaces & solid backends ✨",
-  mageTitle: "無詠唱 // CHANTLESS FULL-STACK MAGE",
-  loreAlias: "泥沼 // Quagmire of Code",
+  subtitle: "Full-Stack Developer · Indonesia",
+  mageTitle: "無詠唱 · Chantless Mage",
+  loreAlias: "泥沼 · Quagmire",
   weapon: "Visual Studio Code × Bun",
-  passive: "Eye of Foresight (予見眼) — Clean UI & Architecture",
-  motto: "Give it my all in this life — keep it simple, ship it fast.",
-  footerText: "またね! Thanks for stopping by — feel free to check out my repos!",
+  passive: "Next.js, Elysia & PostgreSQL",
+  motto: "Keep the code simple and finish what you start.",
+  footerText: "またね! Thanks for stopping by.",
 };
 
 const THEME = {
@@ -272,7 +272,7 @@ function generateAdventurerCardSvg(rootDir: string): string {
   <line x1="1" y1="39" x2="899" y2="39" stroke="${THEME.border}" stroke-width="1" />
 
   <text x="24" y="24" class="font-mono" font-size="12" font-weight="600" fill="#CBD5E1" letter-spacing="0.6">
-    ADVENTURER_GUILD_ID // PROFILE.card
+    ADVENTURER GUILD ID
   </text>
   <text x="876" y="24" text-anchor="end" class="font-mono" font-size="12" font-weight="600" fill="${THEME.sakuraSoft}">
     ${escapeXml(PROFILE.loreAlias)}
@@ -298,7 +298,7 @@ function generateAdventurerCardSvg(rootDir: string): string {
 
     <text x="348" y="12" class="font-mono" font-size="11" font-weight="600" fill="${THEME.sakuraSoft}" letter-spacing="1.4">CLASS</text>
     <text x="348" y="37" class="font-sans" font-size="16" font-weight="600" fill="${THEME.textMain}">
-      Full-Stack Mage (Chantless)
+      ${escapeXml(PROFILE.role)}
     </text>
 
     <line x1="0" y1="54" x2="648" y2="54" stroke="${THEME.border}" stroke-width="1" />
@@ -308,9 +308,9 @@ function generateAdventurerCardSvg(rootDir: string): string {
       ${escapeXml(PROFILE.weapon)}
     </text>
 
-    <text x="348" y="77" class="font-mono" font-size="11" font-weight="600" fill="${THEME.mana}" letter-spacing="1.4">PASSIVE SKILL</text>
+    <text x="348" y="77" class="font-mono" font-size="11" font-weight="600" fill="${THEME.mana}" letter-spacing="1.4">FOCUS</text>
     <text x="348" y="101" class="font-sans" font-size="15.5" font-weight="500" fill="${THEME.textMain}">
-      Clean UI &amp; Solid Architecture
+      ${escapeXml(PROFILE.passive)}
     </text>
 
     <!-- Motto Quote Box -->
@@ -528,7 +528,7 @@ function generateRudeusFamilySvg(rootDir: string): string {
 
     <!-- Header label -->
     <text x="450" y="32" text-anchor="middle" class="font-mono" font-size="11.5" font-weight="600" fill="${THEME.sakuraSoft}" letter-spacing="1.8">
-      Atheo HOUSEHOLD // 泥沼のルーデウス
+      Atheo Household · 泥沼のルーデウス
     </text>
 
     ${renderedCards}
