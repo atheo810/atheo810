@@ -13,7 +13,6 @@ const PROFILE = {
   subtitle: "Full-Stack Web Developer • Crafting clean interfaces & solid backends ✨",
   mageTitle: "無詠唱 // CHANTLESS FULL-STACK MAGE",
   loreAlias: "泥沼 // Quagmire of Code",
-  rank: "S-Rank Adventurer",
   weapon: "Visual Studio Code × Bun",
   passive: "Eye of Foresight (予見眼) — Clean UI & Architecture",
   motto: "Give it my all in this life — keep it simple, ship it fast.",
@@ -109,7 +108,7 @@ function buildMagicCircle(cx: number, cy: number, scale = 1): string {
   const sq2 = polygonPoints(0, 0, 74, 4, 45);
   const ticks = magicCircleTicks(0, 0, 102, 110, 36, THEME.mana, 0.6);
 
-  return `<g transform="translate(${cx}, ${cy}) scale(${scale})">
+  return `<g transform="translate(${cx}, ${cy}) scale(${scale})" opacity="0.35">
     <g class="spin-slow">
       <circle cx="0" cy="0" r="118" fill="none" stroke="${THEME.mana}" stroke-width="1.2" stroke-dasharray="6 5" opacity="0.45" />
       <circle cx="0" cy="0" r="110" fill="none" stroke="${THEME.sakura}" stroke-width="1.4" opacity="0.55" />
@@ -211,11 +210,10 @@ function generateHeaderSvg(): string {
     ${petals}
 
     <!-- Left Content -->
-    <g transform="translate(48, 56)">
+    <g transform="translate(48, 76)">
       <!-- Top Tag -->
-      <rect x="0" y="0" width="290" height="26" rx="13" fill="#1F1738" stroke="${THEME.sakura}" stroke-opacity="0.45" stroke-width="1" />
-      <circle cx="15" cy="13" r="4" fill="${THEME.manaBright}" class="pulse" />
-      <text x="27" y="17" class="font-mono" font-size="11" font-weight="600" fill="${THEME.sakuraSoft}" letter-spacing="0.8">
+      <rect x="0" y="0" width="278" height="26" rx="13" fill="#1F1738" stroke="${THEME.sakura}" stroke-opacity="0.45" stroke-width="1" />
+      <text x="15" y="17" class="font-mono" font-size="11" font-weight="600" fill="${THEME.sakuraSoft}" letter-spacing="0.8">
         ${escapeXml(PROFILE.mageTitle)}
       </text>
 
@@ -231,18 +229,6 @@ function generateHeaderSvg(): string {
       <text x="0" y="146" class="font-sans" font-size="15.5" fill="${THEME.textMuted}">
         ${escapeXml(PROFILE.subtitle)}
       </text>
-
-      <!-- Status Pills -->
-      <g transform="translate(0, 174)">
-        <rect x="0" y="0" width="142" height="28" rx="8" fill="#161E33" stroke="${THEME.mana}" stroke-opacity="0.45" />
-        <text x="12" y="18" class="font-mono" font-size="11.5" fill="${THEME.manaBright}">⚔️ ${escapeXml(PROFILE.rank)}</text>
-
-        <rect x="154" y="0" width="178" height="28" rx="8" fill="#23162E" stroke="${THEME.sakura}" stroke-opacity="0.45" />
-        <text x="166" y="18" class="font-mono" font-size="11.5" fill="${THEME.sakuraSoft}">👁️ Eye of Foresight: ON</text>
-
-        <rect x="344" y="0" width="118" height="28" rx="8" fill="#241E14" stroke="${THEME.gold}" stroke-opacity="0.45" />
-        <text x="356" y="18" class="font-mono" font-size="11.5" fill="${THEME.gold}">💧 Mana: 100%</text>
-      </g>
     </g>
   </g>
 
@@ -266,7 +252,7 @@ function generateAdventurerCardSvg(rootDir: string): string {
       <stop offset="100%" stop-color="${THEME.gold}" />
     </linearGradient>
     <clipPath id="rudeusAvatarClip">
-      <circle cx="120" cy="135" r="52" />
+      <circle cx="120" cy="145" r="52" />
     </clipPath>
   </defs>
 
@@ -281,61 +267,56 @@ function generateAdventurerCardSvg(rootDir: string): string {
   <rect x="1" y="1" width="898" height="258" rx="16" fill="url(#cardBg)" stroke="url(#accentBar)" stroke-opacity="0.45" stroke-width="1.5" />
 
   <!-- Top Guild Header Strip -->
-  <rect x="1" y="1" width="898" height="36" rx="16" fill="#18122E" />
-  <rect x="1" y="22" width="898" height="15" fill="#18122E" />
-  <line x1="1" y1="37" x2="899" y2="37" stroke="${THEME.border}" stroke-width="1" />
+  <rect x="1" y="1" width="898" height="38" rx="16" fill="#18122E" />
+  <rect x="1" y="22" width="898" height="17" fill="#18122E" />
+  <line x1="1" y1="39" x2="899" y2="39" stroke="${THEME.border}" stroke-width="1" />
 
-  <circle cx="24" cy="19" r="5" fill="${THEME.sakura}" />
-  <circle cx="40" cy="19" r="5" fill="${THEME.mana}" />
-  <circle cx="56" cy="19" r="5" fill="${THEME.gold}" />
-  <text x="76" y="23" class="font-mono" font-size="12" font-weight="600" fill="${THEME.textMuted}">
+  <text x="24" y="24" class="font-mono" font-size="12" font-weight="600" fill="#CBD5E1" letter-spacing="0.6">
     ADVENTURER_GUILD_ID // PROFILE.card
   </text>
-  <text x="876" y="23" text-anchor="end" class="font-mono" font-size="11.5" fill="${THEME.sakuraSoft}">
+  <text x="876" y="24" text-anchor="end" class="font-mono" font-size="12" font-weight="600" fill="${THEME.sakuraSoft}">
     ${escapeXml(PROFILE.loreAlias)}
   </text>
 
   <!-- Left Emblem: Rudeus Portrait -->
   <g>
-    <circle cx="120" cy="135" r="74" fill="#130E26" stroke="${THEME.border}" stroke-width="1.5" />
-    <g class="spin-emblem">
-      <circle cx="120" cy="135" r="66" fill="none" stroke="${THEME.mana}" stroke-width="1" stroke-dasharray="5 5" opacity="0.6" />
-      <circle cx="120" cy="135" r="58" fill="none" stroke="${THEME.sakura}" stroke-width="1" opacity="0.5" />
+    <circle cx="120" cy="145" r="70" fill="#130E26" stroke="${THEME.border}" stroke-width="1.5" />
+    <g class="spin-emblem" style="transform-origin: 120px 145px;">
+      <circle cx="120" cy="145" r="61" fill="none" stroke="${THEME.sakura}" stroke-width="1" stroke-opacity="0.35" />
     </g>
 
-    <image href="${rudeusDataUri}" x="68" y="83" width="104" height="104" preserveAspectRatio="xMidYMin slice" clip-path="url(#rudeusAvatarClip)" />
-    <circle cx="120" cy="135" r="52" fill="none" stroke="${THEME.gold}" stroke-opacity="0.7" stroke-width="1.5" />
+    <image href="${rudeusDataUri}" x="68" y="93" width="104" height="104" preserveAspectRatio="xMidYMin slice" clip-path="url(#rudeusAvatarClip)" />
+    <circle cx="120" cy="145" r="52" fill="none" stroke="${THEME.gold}" stroke-opacity="0.75" stroke-width="1.8" />
   </g>
 
   <!-- Right Details Grid -->
-  <g transform="translate(225, 62)">
-    <text x="0" y="16" class="font-mono" font-size="11" fill="${THEME.sakura}" letter-spacing="1.2">NAME &amp; ALIAS</text>
-    <text x="0" y="38" class="font-sans" font-size="20" font-weight="700" fill="${THEME.textMain}">
-      ${escapeXml(PROFILE.name)} <tspan fill="${THEME.manaBright}" font-size="15">(@${escapeXml(PROFILE.alias)})</tspan>
+  <g transform="translate(224, 60)">
+    <text x="0" y="12" class="font-mono" font-size="11" font-weight="600" fill="${THEME.sakuraSoft}" letter-spacing="1.4">NAME &amp; ALIAS</text>
+    <text x="0" y="37" class="font-sans" font-size="22" font-weight="700" fill="${THEME.textMain}">
+      ${escapeXml(PROFILE.name)} <tspan fill="${THEME.manaBright}" font-size="15.5" font-weight="600">(@${escapeXml(PROFILE.alias)})</tspan>
     </text>
 
-    <text x="340" y="16" class="font-mono" font-size="11" fill="${THEME.sakura}" letter-spacing="1.2">CLASS</text>
-    <text x="340" y="38" class="font-sans" font-size="15.5" font-weight="600" fill="${THEME.textMain}">
+    <text x="348" y="12" class="font-mono" font-size="11" font-weight="600" fill="${THEME.sakuraSoft}" letter-spacing="1.4">CLASS</text>
+    <text x="348" y="37" class="font-sans" font-size="16" font-weight="600" fill="${THEME.textMain}">
       Full-Stack Mage (Chantless)
     </text>
 
-    <line x1="0" y1="54" x2="640" y2="54" stroke="${THEME.border}" stroke-width="1" />
+    <line x1="0" y1="54" x2="648" y2="54" stroke="${THEME.border}" stroke-width="1" />
 
-    <text x="0" y="78" class="font-mono" font-size="11" fill="${THEME.mana}" letter-spacing="1.2">MAIN WEAPON</text>
-    <text x="0" y="99" class="font-sans" font-size="14.5" fill="${THEME.textMain}">
-      🛠️ ${escapeXml(PROFILE.weapon)}
+    <text x="0" y="77" class="font-mono" font-size="11" font-weight="600" fill="${THEME.mana}" letter-spacing="1.4">MAIN WEAPON</text>
+    <text x="0" y="101" class="font-sans" font-size="15.5" font-weight="500" fill="${THEME.textMain}">
+      ${escapeXml(PROFILE.weapon)}
     </text>
 
-    <text x="340" y="78" class="font-mono" font-size="11" fill="${THEME.mana}" letter-spacing="1.2">PASSIVE SKILL</text>
-    <text x="340" y="99" class="font-sans" font-size="14.5" fill="${THEME.textMain}">
-      👁️ Clean UI &amp; Solid Architecture
+    <text x="348" y="77" class="font-mono" font-size="11" font-weight="600" fill="${THEME.mana}" letter-spacing="1.4">PASSIVE SKILL</text>
+    <text x="348" y="101" class="font-sans" font-size="15.5" font-weight="500" fill="${THEME.textMain}">
+      Clean UI &amp; Solid Architecture
     </text>
-
-    <line x1="0" y1="116" x2="640" y2="116" stroke="${THEME.border}" stroke-width="1" />
 
     <!-- Motto Quote Box -->
-    <rect x="0" y="130" width="640" height="44" rx="10" fill="#17122D" stroke="${THEME.sakura}" stroke-opacity="0.3" />
-    <text x="16" y="157" class="font-sans" font-size="13.5" font-style="italic" fill="${THEME.sakuraSoft}">
+    <rect x="0" y="124" width="648" height="46" rx="10" fill="#17122D" stroke="${THEME.sakura}" stroke-opacity="0.28" />
+    <rect x="0" y="124" width="4" height="46" rx="2" fill="${THEME.sakura}" />
+    <text x="18" y="152" class="font-sans" font-size="14" font-weight="500" fill="#FCE7F3">
       &#8220;${escapeXml(PROFILE.motto)}&#8221;
     </text>
   </g>
