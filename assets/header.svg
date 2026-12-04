@@ -1,0 +1,195 @@
+<svg width="900" height="300" viewBox="0 0 900 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="900" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B0914" />
+      <stop offset="55%" stop-color="#141026" />
+      <stop offset="100%" stop-color="#1D1230" />
+    </linearGradient>
+    <linearGradient id="sakuraGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF7EB6" />
+      <stop offset="100%" stop-color="#FDA4AF" />
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F8FAFC" />
+      <stop offset="65%" stop-color="#FDA4AF" />
+      <stop offset="100%" stop-color="#22D3EE" />
+    </linearGradient>
+    <radialGradient id="manaAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22" />
+      <stop offset="60%" stop-color="#FF7EB6" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#0B0914" stop-opacity="0" />
+    </radialGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <clipPath id="cardClip">
+      <rect x="1" y="1" width="898" height="298" rx="18" />
+    </clipPath>
+  </defs>
+
+  <style>
+    .spin-slow { animation: spin 36s linear infinite; transform-origin: 0px 0px; }
+    .spin-reverse { animation: spinRev 24s linear infinite; transform-origin: 0px 0px; }
+    .pulse { animation: pulse 3.5s ease-in-out infinite; }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spinRev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    @keyframes pulse { 0%, 100% { opacity: 0.7; } 50% { opacity: 1; } }
+    @keyframes drift {
+      0% { transform: translate(0px, 0px) rotate(0deg); opacity: 0; }
+      12% { opacity: 0.85; }
+      85% { opacity: 0.85; }
+      100% { transform: translate(-75px, 330px) rotate(220deg); opacity: 0; }
+    }
+    .font-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  </style>
+
+  <g clip-path="url(#cardClip)">
+    <rect x="0" y="0" width="900" height="300" rx="18" fill="url(#bgGrad)" />
+
+    <!-- Subtle ambient mana aura -->
+    <circle cx="715" cy="150" r="210" fill="url(#manaAura)" />
+    <circle cx="140" cy="40" r="160" fill="url(#manaAura)" opacity="0.5" />
+
+    <!-- Sakura branch silhouette (top-left) -->
+    <path d="M-10,28 C55,22 105,36 165,16 C195,6 225,10 250,0" stroke="#3B234A" stroke-width="3" fill="none" opacity="0.7" />
+    <path d="M75,26 C95,44 125,48 150,42" stroke="#3B234A" stroke-width="2" fill="none" opacity="0.6" />
+    <circle cx="165" cy="16" r="4" fill="#FF7EB6" opacity="0.7" />
+    <circle cx="150" cy="42" r="3.5" fill="#FDA4AF" opacity="0.65" />
+    <circle cx="110" cy="24" r="3" fill="#FF7EB6" opacity="0.5" />
+
+    <!-- Rotating Rudeus Magic Circle -->
+    <g transform="translate(715, 150) scale(1.05)">
+    <g class="spin-slow">
+      <circle cx="0" cy="0" r="118" fill="none" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="6 5" opacity="0.45" />
+      <circle cx="0" cy="0" r="110" fill="none" stroke="#FF7EB6" stroke-width="1.4" opacity="0.55" />
+      <circle cx="0" cy="0" r="96" fill="none" stroke="#22D3EE" stroke-width="1" opacity="0.4" />
+      <line x1="102.00" y1="0.00" x2="110.00" y2="0.00" stroke="#38BDF8" stroke-width="1.6" opacity="0.6" />
+      <line x1="100.45" y1="17.71" x2="108.33" y2="19.10" stroke="#38BDF8" stroke-width="0.8" opacity="0.6" />
+      <line x1="95.85" y1="34.89" x2="103.37" y2="37.62" stroke="#38BDF8" stroke-width="0.8" opacity="0.6" />
+      <line x1="88.33" y1="51.00" x2="95.26" y2="55.00" stroke="#38BDF8" stroke-width="1.6" opacity="0.6" />
+      <line x1="78.14" y1="65.56" x2="84.26" y2="70.71" stroke="#38BDF8" stroke-width="0.8" opacity="0.6" />
+      <line x1="65.56" y1="78.14" x2="70.71" y2="84.26" stroke="#38BDF8" stroke-width="0.8" opacity="0.6" />
+      <line x1="51.00" y1="88.33" x2="55.00" y2="95.26" stroke="#38BDF8" stroke-width="1.6" opacity="0.6" />
+      <line x1="34.89" y1="95.85" x2="37.62" y2="103.37" stroke="#38BDF8" stroke-width="0.8" opacity="0.6" />
+      <line x1="17.71" y1="100.45" x2="19.10" y2="108.33" stroke="#38BDF8" stroke-width="0.8" opacity="0.6" />
+      <line x1="0.00" y1="102.00" x2="0.00" y2="110.00" stroke="#38BDF8" stroke-width="1.6" opacity="0.6" />
+      <line x1="-17.71" y1="100.45" x2="-19.10" y2="108.33" stroke="#38BDF8" stroke-width="0.8" opacity="0.6" />
+      <line x1="-34.89" y1="95.85" x2="-37.62" y2="103.37" stroke="#38BDF8" stroke-width="0.8" opacity="0.6" />
+      <line x1="-51.00" y1="88.33" x2="-55.00" y2="95.26" stroke="#38BDF8" stroke-width="1.6" opacity="0.6" />
+      <line x1="-65.56" y1="78.14" x2="-70.71" y2="84.26" stroke="#38BDF8" stroke-width="0.8" opacity="0.6" />
+      <line x1="-78.14" y1="65.56" x2="-84.26" y2="70.71" stroke="#38BDF8" stroke-width="0.8" opacity="0.6" />
+      <line x1="-88.33" y1="51.00" x2="-95.26" y2="55.00" stroke="#38BDF8" stroke-width="1.6" opacity="0.6" />
+      <line x1="-95.85" y1="34.89" x2="-103.37" y2="37.62" stroke="#38BDF8" stroke-width="0.8" opacity="0.6" />
+      <line x1="-100.45" y1="17.71" x2="-108.33" y2="19.10" stroke="#38BDF8" stroke-width="0.8" opacity="0.6" />
+      <line x1="-102.00" y1="0.00" x2="-110.00" y2="0.00" stroke="#38BDF8" stroke-width="1.6" opacity="0.6" />
+      <line x1="-100.45" y1="-17.71" x2="-108.33" y2="-19.10" stroke="#38BDF8" stroke-width="0.8" opacity="0.6" />
+      <line x1="-95.85" y1="-34.89" x2="-103.37" y2="-37.62" stroke="#38BDF8" stroke-width="0.8" opacity="0.6" />
+      <line x1="-88.33" y1="-51.00" x2="-95.26" y2="-55.00" stroke="#38BDF8" stroke-width="1.6" opacity="0.6" />
+      <line x1="-78.14" y1="-65.56" x2="-84.26" y2="-70.71" stroke="#38BDF8" stroke-width="0.8" opacity="0.6" />
+      <line x1="-65.56" y1="-78.14" x2="-70.71" y2="-84.26" stroke="#38BDF8" stroke-width="0.8" opacity="0.6" />
+      <line x1="-51.00" y1="-88.33" x2="-55.00" y2="-95.26" stroke="#38BDF8" stroke-width="1.6" opacity="0.6" />
+      <line x1="-34.89" y1="-95.85" x2="-37.62" y2="-103.37" stroke="#38BDF8" stroke-width="0.8" opacity="0.6" />
+      <line x1="-17.71" y1="-100.45" x2="-19.10" y2="-108.33" stroke="#38BDF8" stroke-width="0.8" opacity="0.6" />
+      <line x1="-0.00" y1="-102.00" x2="-0.00" y2="-110.00" stroke="#38BDF8" stroke-width="1.6" opacity="0.6" />
+      <line x1="17.71" y1="-100.45" x2="19.10" y2="-108.33" stroke="#38BDF8" stroke-width="0.8" opacity="0.6" />
+      <line x1="34.89" y1="-95.85" x2="37.62" y2="-103.37" stroke="#38BDF8" stroke-width="0.8" opacity="0.6" />
+      <line x1="51.00" y1="-88.33" x2="55.00" y2="-95.26" stroke="#38BDF8" stroke-width="1.6" opacity="0.6" />
+      <line x1="65.56" y1="-78.14" x2="70.71" y2="-84.26" stroke="#38BDF8" stroke-width="0.8" opacity="0.6" />
+      <line x1="78.14" y1="-65.56" x2="84.26" y2="-70.71" stroke="#38BDF8" stroke-width="0.8" opacity="0.6" />
+      <line x1="88.33" y1="-51.00" x2="95.26" y2="-55.00" stroke="#38BDF8" stroke-width="1.6" opacity="0.6" />
+      <line x1="95.85" y1="-34.89" x2="103.37" y2="-37.62" stroke="#38BDF8" stroke-width="0.8" opacity="0.6" />
+      <line x1="100.45" y1="-17.71" x2="108.33" y2="-19.10" stroke="#38BDF8" stroke-width="0.8" opacity="0.6" />
+      <polygon points="0.00,-92.00 79.67,46.00 -79.67,46.00" fill="none" stroke="#38BDF8" stroke-width="1.4" opacity="0.7" />
+      <polygon points="0.00,92.00 -79.67,-46.00 79.67,-46.00" fill="none" stroke="#FF7EB6" stroke-width="1.4" opacity="0.7" />
+    </g>
+    <g class="spin-reverse">
+      <polygon points="74.00,0.00 0.00,74.00 -74.00,0.00 -0.00,-74.00" fill="none" stroke="#FBBF24" stroke-width="1" opacity="0.45" />
+      <polygon points="52.33,52.33 -52.33,52.33 -52.33,-52.33 52.33,-52.33" fill="none" stroke="#22D3EE" stroke-width="1" opacity="0.45" />
+      <circle cx="0" cy="0" r="52" fill="none" stroke="#FF7EB6" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.7" />
+      <circle cx="0" cy="0" r="24" fill="none" stroke="#38BDF8" stroke-width="1.5" opacity="0.8" />
+    </g>
+    <circle cx="0" cy="0" r="8" fill="#22D3EE" opacity="0.85" filter="url(#glow)" />
+    <circle cx="0" cy="0" r="4" fill="#F8FAFC" />
+  </g>
+
+    <!-- Drifting Sakura Petals -->
+    <g class="petal p-1" style="animation: drift 11s linear 0s infinite;">
+    <path d="M0,0 C4,-6 10,-6 12,0 C10,6 4,8 0,12 C-4,8 -10,6 -12,0 C-10,-6 -4,-6 0,0 Z"
+      transform="translate(140, -15) scale(0.55) rotate(37)"
+      fill="url(#sakuraGrad)" opacity="0.82" />
+  </g>
+  <g class="petal p-2" style="animation: drift 13s linear 2s infinite;">
+    <path d="M0,0 C4,-6 10,-6 12,0 C10,6 4,8 0,12 C-4,8 -10,6 -12,0 C-10,-6 -4,-6 0,0 Z"
+      transform="translate(320, -25) scale(0.45) rotate(74)"
+      fill="url(#sakuraGrad)" opacity="0.82" />
+  </g>
+  <g class="petal p-3" style="animation: drift 10s linear 4s infinite;">
+    <path d="M0,0 C4,-6 10,-6 12,0 C10,6 4,8 0,12 C-4,8 -10,6 -12,0 C-10,-6 -4,-6 0,0 Z"
+      transform="translate(510, -10) scale(0.65) rotate(111)"
+      fill="url(#sakuraGrad)" opacity="0.82" />
+  </g>
+  <g class="petal p-4" style="animation: drift 14s linear 1s infinite;">
+    <path d="M0,0 C4,-6 10,-6 12,0 C10,6 4,8 0,12 C-4,8 -10,6 -12,0 C-10,-6 -4,-6 0,0 Z"
+      transform="translate(670, -20) scale(0.4) rotate(148)"
+      fill="url(#sakuraGrad)" opacity="0.82" />
+  </g>
+  <g class="petal p-5" style="animation: drift 12s linear 3s infinite;">
+    <path d="M0,0 C4,-6 10,-6 12,0 C10,6 4,8 0,12 C-4,8 -10,6 -12,0 C-10,-6 -4,-6 0,0 Z"
+      transform="translate(810, -15) scale(0.55) rotate(185)"
+      fill="url(#sakuraGrad)" opacity="0.82" />
+  </g>
+  <g class="petal p-6" style="animation: drift 15s linear 6s infinite;">
+    <path d="M0,0 C4,-6 10,-6 12,0 C10,6 4,8 0,12 C-4,8 -10,6 -12,0 C-10,-6 -4,-6 0,0 Z"
+      transform="translate(230, -30) scale(0.35) rotate(222)"
+      fill="url(#sakuraGrad)" opacity="0.82" />
+  </g>
+  <g class="petal p-7" style="animation: drift 11s linear 5s infinite;">
+    <path d="M0,0 C4,-6 10,-6 12,0 C10,6 4,8 0,12 C-4,8 -10,6 -12,0 C-10,-6 -4,-6 0,0 Z"
+      transform="translate(590, -20) scale(0.5) rotate(259)"
+      fill="url(#sakuraGrad)" opacity="0.82" />
+  </g>
+
+    <!-- Left Content -->
+    <g transform="translate(48, 56)">
+      <!-- Top Tag -->
+      <rect x="0" y="0" width="290" height="26" rx="13" fill="#1F1738" stroke="#FF7EB6" stroke-opacity="0.45" stroke-width="1" />
+      <circle cx="15" cy="13" r="4" fill="#22D3EE" class="pulse" />
+      <text x="27" y="17" class="font-mono" font-size="11" font-weight="600" fill="#FDA4AF" letter-spacing="0.8">
+        無詠唱 // CHANTLESS FULL-STACK MAGE
+      </text>
+
+      <!-- Greeting + Name -->
+      <text x="0" y="68" class="font-sans" font-size="17" font-weight="600" fill="#38BDF8">
+        やっほー! 👋 I&apos;m
+      </text>
+      <text x="0" y="114" class="font-sans" font-size="42" font-weight="800" fill="url(#titleGrad)" letter-spacing="-0.5">
+        Patriot Santosa
+      </text>
+
+      <!-- Subtitle -->
+      <text x="0" y="146" class="font-sans" font-size="15.5" fill="#94A3B8">
+        Full-Stack Web Developer • Crafting clean interfaces &amp; solid backends ✨
+      </text>
+
+      <!-- Status Pills -->
+      <g transform="translate(0, 174)">
+        <rect x="0" y="0" width="142" height="28" rx="8" fill="#161E33" stroke="#38BDF8" stroke-opacity="0.45" />
+        <text x="12" y="18" class="font-mono" font-size="11.5" fill="#22D3EE">⚔️ S-Rank Adventurer</text>
+
+        <rect x="154" y="0" width="178" height="28" rx="8" fill="#23162E" stroke="#FF7EB6" stroke-opacity="0.45" />
+        <text x="166" y="18" class="font-mono" font-size="11.5" fill="#FDA4AF">👁️ Eye of Foresight: ON</text>
+
+        <rect x="344" y="0" width="118" height="28" rx="8" fill="#241E14" stroke="#FBBF24" stroke-opacity="0.45" />
+        <text x="356" y="18" class="font-mono" font-size="11.5" fill="#FBBF24">💧 Mana: 100%</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Outer Frame Border -->
+  <rect x="1" y="1" width="898" height="298" rx="18" fill="none" stroke="#2E244D" stroke-width="1.5" />
+</svg>

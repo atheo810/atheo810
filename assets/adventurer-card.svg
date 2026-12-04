@@ -1,0 +1,101 @@
+<svg width="900" height="260" viewBox="0 0 900 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="900" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0E0B1A" />
+      <stop offset="100%" stop-color="#17112B" />
+    </linearGradient>
+    <linearGradient id="accentBar" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF7EB6" />
+      <stop offset="50%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#FBBF24" />
+    </linearGradient>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    .spin-emblem { animation: spinE 28s linear infinite; transform-origin: 120px 135px; }
+    .eye-pulse { animation: eyePulse 3s ease-in-out infinite; }
+    @keyframes spinE { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes eyePulse { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
+    .font-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  </style>
+
+  <!-- Card Base -->
+  <rect x="1" y="1" width="898" height="258" rx="16" fill="url(#cardBg)" stroke="url(#accentBar)" stroke-opacity="0.45" stroke-width="1.5" />
+
+  <!-- Top Guild Header Strip -->
+  <rect x="1" y="1" width="898" height="36" rx="16" fill="#18122E" />
+  <rect x="1" y="22" width="898" height="15" fill="#18122E" />
+  <line x1="1" y1="37" x2="899" y2="37" stroke="#2E244D" stroke-width="1" />
+
+  <circle cx="24" cy="19" r="5" fill="#FF7EB6" />
+  <circle cx="40" cy="19" r="5" fill="#38BDF8" />
+  <circle cx="56" cy="19" r="5" fill="#FBBF24" />
+  <text x="76" y="23" class="font-mono" font-size="12" font-weight="600" fill="#94A3B8">
+    ADVENTURER_GUILD_ID // PROFILE.card
+  </text>
+  <text x="876" y="23" text-anchor="end" class="font-mono" font-size="11.5" fill="#FDA4AF">
+    泥沼 // Quagmire of Code
+  </text>
+
+  <!-- Left Emblem: Aqua Heartia Staff + Eye of Foresight -->
+  <g>
+    <circle cx="120" cy="135" r="74" fill="#130E26" stroke="#2E244D" stroke-width="1.5" />
+    <g class="spin-emblem">
+      <circle cx="120" cy="135" r="66" fill="none" stroke="#38BDF8" stroke-width="1" stroke-dasharray="5 5" opacity="0.6" />
+      <circle cx="120" cy="135" r="56" fill="none" stroke="#FF7EB6" stroke-width="1" opacity="0.5" />
+    </g>
+
+    <!-- Stylized Staff (Aqua Heartia) -->
+    <line x1="120" y1="86" x2="120" y2="190" stroke="#FBBF24" stroke-width="3" stroke-linecap="round" />
+    <path d="M105,94 C105,80 135,80 135,94 C135,104 126,110 120,112 C114,110 105,104 105,94 Z"
+      fill="none" stroke="#FBBF24" stroke-width="2.2" />
+    <!-- Aqua Gem -->
+    <polygon points="120,85 127,94 120,104 113,94" fill="#22D3EE" filter="url(#softGlow)" class="eye-pulse" />
+
+    <!-- Eye of Foresight arc -->
+    <path d="M90,148 Q120,128 150,148 Q120,168 90,148 Z" fill="#0B0914" fill-opacity="0.85" stroke="#FF7EB6" stroke-width="1.6" />
+    <circle cx="120" cy="148" r="8" fill="#38BDF8" class="eye-pulse" />
+    <circle cx="120" cy="148" r="3.5" fill="#F8FAFC" />
+  </g>
+
+  <!-- Right Details Grid -->
+  <g transform="translate(225, 62)">
+    <text x="0" y="16" class="font-mono" font-size="11" fill="#FF7EB6" letter-spacing="1.2">NAME &amp; ALIAS</text>
+    <text x="0" y="38" class="font-sans" font-size="20" font-weight="700" fill="#F8FAFC">
+      Patriot Santosa <tspan fill="#22D3EE" font-size="15">(@Atheo)</tspan>
+    </text>
+
+    <text x="340" y="16" class="font-mono" font-size="11" fill="#FF7EB6" letter-spacing="1.2">CLASS</text>
+    <text x="340" y="38" class="font-sans" font-size="15.5" font-weight="600" fill="#F8FAFC">
+      Full-Stack Mage (Chantless)
+    </text>
+
+    <line x1="0" y1="54" x2="640" y2="54" stroke="#2E244D" stroke-width="1" />
+
+    <text x="0" y="78" class="font-mono" font-size="11" fill="#38BDF8" letter-spacing="1.2">MAIN WEAPON</text>
+    <text x="0" y="99" class="font-sans" font-size="14.5" fill="#F8FAFC">
+      🛠️ Visual Studio Code × Bun
+    </text>
+
+    <text x="340" y="78" class="font-mono" font-size="11" fill="#38BDF8" letter-spacing="1.2">PASSIVE SKILL</text>
+    <text x="340" y="99" class="font-sans" font-size="14.5" fill="#F8FAFC">
+      👁️ Clean UI &amp; Solid Architecture
+    </text>
+
+    <line x1="0" y1="116" x2="640" y2="116" stroke="#2E244D" stroke-width="1" />
+
+    <!-- Motto Quote Box -->
+    <rect x="0" y="130" width="640" height="44" rx="10" fill="#17122D" stroke="#FF7EB6" stroke-opacity="0.3" />
+    <text x="16" y="157" class="font-sans" font-size="13.5" font-style="italic" fill="#FDA4AF">
+      &#8220;Give it my all in this life — keep it simple, ship it fast.&#8221;
+    </text>
+  </g>
+</svg>
